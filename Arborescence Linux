@@ -1,0 +1,56 @@
+# Arborescence Linux, chemins et commandes de base (`cd` et `ls`)
+
+Notes d'apprentissage sur l'organisation du système de fichiers Linux selon la norme FHS, la navigation avec les chemins et l'utilisation des commandes `cd` et `ls`.
+
+## 1. Norme FHS (Filesystem Hierarchy Standard)
+
+Contrairement à Windows qui utilise plusieurs lettres de lecteur (`C:`, `D:`), Linux organise tout dans un arbre unique qui commence à la racine `/`. En pratique, on travaille plutôt dans son espace utilisateur (`/home`) afin de ne pas altérer le système ni les services.
+
+Répertoires principaux :
+- `/` : Racine du système de fichiers (sommet de l'arborescence).
+- `/bin` : Commandes et programmes essentiels accessibles à tous les utilisateurs (`cd`, `cp`, `ls`).
+- `/sbin` : Commandes système essentielles, surtout pour l'administrateur (`root`).
+- `/lib` (et `/lib64`) : Bibliothèques partagées indispensables aux programmes du système.
+- `/etc` : Fichiers de configuration du système et des services.
+- `/home` : Répertoires personnels des utilisateurs normaux (`/home/utilisateur`) et fichiers de travail.
+- `/root` : Répertoire personnel du super-utilisateur `root`.
+- `/boot` : Fichiers nécessaires au démarrage du système (noyau, `initrd`, chargeur de démarrage).
+- `/dev` : Fichiers spéciaux représentant les périphériques matériels et flux (disques, ports, terminaux).
+- `/var` : Données variables qui changent pendant l'exécution (journaux/`logs`, courriels, fichiers temporaires de service).
+- `/usr` : Fichiers programmes en lecture seule et logiciels additionnels non essentiels.
+- `/opt` : Logiciels supplémentaires hors dépôts principaux.
+- `/srv` : Données des services fournis par la machine.
+- `/proc`, `/sys`, `/run` : Informations fournies par le noyau et état d'exécution (`runtime`).
+- `/media`, `/mnt`, `/tmp` : Points de montage et fichiers temporaires.
+
+## 2. Chemins absolus, chemins relatifs, `/` et `~`
+
+- Chemin absolu : Commence toujours par `/` et indique le chemin complet depuis la racine, quel que soit le répertoire courant (ex. : `/home/user/bioinfo/sequences.fasta`).
+- Chemin relatif : Se définit par rapport au répertoire courant et ne commence pas par `/` (ni en général par `~`).
+- Rôle de `/` : En début de chemin, `/` désigne la racine du système ; au milieu d'un chemin, `/` sépare les dossiers et les fichiers.
+- Repères essentiels :
+  - `.` : Répertoire courant.
+  - `..` : Répertoire parent (un niveau au-dessus ; `../..` remonte de deux niveaux).
+  - `~` : Raccourci du shell vers ton répertoire personnel (`$HOME`, ex. : `/home/user`).
+- Inode : Structure de données associée à chaque fichier ou dossier sous Unix/Linux qui stocke ses métadonnées (droits, propriétaire, dates, pointeurs vers les données).
+
+## 3. Commande `cd` (Change Directory)
+
+Permet de changer de répertoire courant dans le terminal :
+- `cd` ou `cd ~` : Retourne directement dans ton répertoire personnel.
+- `cd /chemin/absolu` : Déplace vers un chemin complet depuis la racine.
+- `cd sous_dossier` : Déplace vers un sous-dossier relatif à l'emplacement actuel.
+- `cd ..` : Remonte d'un dossier parent.
+- `cd ../..` : Remonte de deux niveaux.
+- `cd -` : Revient au répertoire précédent.
+
+## 4. Commande `ls` (List)
+
+Affiche les fichiers et dossiers d'un répertoire (le répertoire courant par défaut) :
+- `ls` : Liste les éléments visibles.
+- `ls -a` : Affiche tous les fichiers, y compris les fichiers cachés commençant par un point `.` (ex. : `.bashrc`).
+- `ls -l` : Affiche les détails (permissions, propriétaire, groupe, taille en octets, date, nom).
+- `ls -la` (ou `ls -al`) : Combine format détaillé et fichiers cachés.
+- `ls -lh` : Affiche les tailles de fichiers de façon lisible (`K`, `M`, `G`).
+- `ls ~/Documents` ou `ls /etc` : Liste le contenu d'un chemin cible sans se déplacer.
+
