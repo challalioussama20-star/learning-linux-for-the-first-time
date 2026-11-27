@@ -5,6 +5,7 @@ Learning notes on how the Linux filesystem is organized under the FHS standard, 
 ## 1. FHS Standard (Filesystem Hierarchy Standard)
 
 Unlike Windows, which uses multiple drive letters (`C:`, `D:`), Linux organizes everything into a single tree starting at the root `/`. In practice, you usually work inside your user space (`/home`) so you do not alter system files or running services.
+![Image description](02VycVd.png)
 
 Main directories:
 - `/` : Root of the filesystem (top of the directory tree).
