@@ -11,7 +11,6 @@ Notes de cours sur l'organisation du système de fichiers Linux selon la norme F
 
 Unlike Windows, which uses multiple drive letters (`C:`, `D:`), Linux organizes everything into a single tree starting at the root `/`. In practice, you usually work inside your user space (`/home`) so you do not alter system files or running services.
 
-Contrairement à Windows qui utilise plusieurs lettres de lecteur (`C:`, `D:`), Linux organise tout dans un arbre unique qui commence à la racine `/`. En pratique, on travaille plutôt dans son espace utilisateur (`/home/<utilisateur>`) afin de ne pas altérer le système ni les services.
 
 Main directories / Répertoires principaux :
 
