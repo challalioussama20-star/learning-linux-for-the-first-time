@@ -3,7 +3,6 @@
 
 Learning notes on how the Linux filesystem is organized under the FHS standard, navigating with paths, inodes, command syntax, and using `cd` and `ls`.
 
-Notes de cours sur l'organisation du système de fichiers Linux selon la norme FHS, la navigation avec les chemins absolus et relatifs, les inodes, la syntaxe des commandes et l'utilisation de `cd` et `ls`.
 
 ---
 
