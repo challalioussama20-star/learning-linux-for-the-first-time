@@ -1,56 +1,247 @@
-# Arborescence Linux, chemins et commandes de base (`cd` et `ls`)
 
-Notes d'apprentissage sur l'organisation du système de fichiers Linux selon la norme FHS, la navigation avec les chemins et l'utilisation des commandes `cd` et `ls`.
+# Linux Filesystem Hierarchy, Paths, and Basic Commands (`cd` and `ls`)
 
-## 1. Norme FHS (Filesystem Hierarchy Standard)
+Learning notes covering the organization of the Linux filesystem according to the Filesystem Hierarchy Standard (FHS), path navigation, and the use of the basic `cd` and `ls` commands.
 
-Contrairement à Windows qui utilise plusieurs lettres de lecteur (`C:`, `D:`), Linux organise tout dans un arbre unique qui commence à la racine `/`. En pratique, on travaille plutôt dans son espace utilisateur (`/home`) afin de ne pas altérer le système ni les services.
+## 1. Filesystem Hierarchy Standard (FHS)
 
-Répertoires principaux :
-- `/` : Racine du système de fichiers (sommet de l'arborescence).
-- `/bin` : Commandes et programmes essentiels accessibles à tous les utilisateurs (`cd`, `cp`, `ls`).
-- `/sbin` : Commandes système essentielles, surtout pour l'administrateur (`root`).
-- `/lib` (et `/lib64`) : Bibliothèques partagées indispensables aux programmes du système.
-- `/etc` : Fichiers de configuration du système et des services.
-- `/home` : Répertoires personnels des utilisateurs normaux (`/home/utilisateur`) et fichiers de travail.
-- `/root` : Répertoire personnel du super-utilisateur `root`.
-- `/boot` : Fichiers nécessaires au démarrage du système (noyau, `initrd`, chargeur de démarrage).
-- `/dev` : Fichiers spéciaux représentant les périphériques matériels et flux (disques, ports, terminaux).
-- `/var` : Données variables qui changent pendant l'exécution (journaux/`logs`, courriels, fichiers temporaires de service).
-- `/usr` : Fichiers programmes en lecture seule et logiciels additionnels non essentiels.
-- `/opt` : Logiciels supplémentaires hors dépôts principaux.
-- `/srv` : Données des services fournis par la machine.
-- `/proc`, `/sys`, `/run` : Informations fournies par le noyau et état d'exécution (`runtime`).
-- `/media`, `/mnt`, `/tmp` : Points de montage et fichiers temporaires.
+Unlike Windows, which uses multiple drive letters (`C:`, `D:`), Linux organizes its filesystem into a single hierarchical tree that starts at the root directory `/`.
 
-## 2. Chemins absolus, chemins relatifs, `/` et `~`
+In practice, users generally work within their personal directories (`/home`) to avoid accidentally modifying system files or affecting system services.
 
-- Chemin absolu : Commence toujours par `/` et indique le chemin complet depuis la racine, quel que soit le répertoire courant (ex. : `/home/user/bioinfo/sequences.fasta`).
-- Chemin relatif : Se définit par rapport au répertoire courant et ne commence pas par `/` (ni en général par `~`).
-- Rôle de `/` : En début de chemin, `/` désigne la racine du système ; au milieu d'un chemin, `/` sépare les dossiers et les fichiers.
-- Repères essentiels :
-  - `.` : Répertoire courant.
-  - `..` : Répertoire parent (un niveau au-dessus ; `../..` remonte de deux niveaux).
-  - `~` : Raccourci du shell vers ton répertoire personnel (`$HOME`, ex. : `/home/user`).
-- Inode : Structure de données associée à chaque fichier ou dossier sous Unix/Linux qui stocke ses métadonnées (droits, propriétaire, dates, pointeurs vers les données).
+### Linux Filesystem Hierarchy (Tree Structure)
 
-## 3. Commande `cd` (Change Directory)
+```text
+/
+├── bin/       # Essential user commands
+├── sbin/      # System administration commands
+├── lib/       # Essential shared libraries
+├── lib64/     # 64-bit shared libraries
+├── boot/      # Bootloader and kernel files
+├── dev/       # Device files
+├── etc/       # System configuration files
+├── home/      # Regular users' home directories
+│   └── username/
+│       ├── Documents/
+│       ├── Downloads/
+│       └── bioinfo/
+│           └── sequences.fasta
+├── root/      # Root user's home directory
+├── usr/       # User applications and programs
+├── opt/       # Additional software
+├── var/       # Variable data (logs, mail, ...)
+├── srv/       # Service data
+├── proc/      # Process and kernel information
+├── sys/       # System and hardware information
+├── run/       # Runtime information
+├── media/     # Removable media (USB, CD-ROM)
+├── mnt/       # Temporary mount points
+└── tmp/       # Temporary files
+```
 
-Permet de changer de répertoire courant dans le terminal :
-- `cd` ou `cd ~` : Retourne directement dans ton répertoire personnel.
-- `cd /chemin/absolu` : Déplace vers un chemin complet depuis la racine.
-- `cd sous_dossier` : Déplace vers un sous-dossier relatif à l'emplacement actuel.
-- `cd ..` : Remonte d'un dossier parent.
-- `cd ../..` : Remonte de deux niveaux.
-- `cd -` : Revient au répertoire précédent.
+### Main Linux Directories
 
-## 4. Commande `ls` (List)
+| Directory | Description |
+|---|---|
+| `/` | Root directory; the top level of the filesystem hierarchy. |
+| `/bin` | Essential user commands and executable programs, such as `ls`, `cp`, and other basic utilities. |
+| `/sbin` | Essential system administration commands, mainly used by the root user. |
+| `/lib` and `/lib64` | Essential shared libraries required by system programs. |
+| `/etc` | System-wide configuration files and service configurations. |
+| `/home` | Personal directories of regular users (e.g., `/home/username`). |
+| `/root` | Home directory of the superuser (`root`). |
+| `/boot` | Files required to boot the system, including the kernel, initramfs, and bootloader files. |
+| `/dev` | Special files representing hardware devices and system interfaces. |
+| `/var` | Variable data such as logs, mail, and service data. |
+| `/usr` | User applications, utilities, libraries, and shared resources. |
+| `/opt` | Optional third-party software and additional applications. |
+| `/srv` | Data used by services provided by the system. |
+| `/proc` | Virtual filesystem providing process and kernel information. |
+| `/sys` | Virtual filesystem exposing information about devices and the kernel. |
+| `/run` | Runtime data created since the system started. |
+| `/media` | Mount points for removable media, such as USB drives. |
+| `/mnt` | Temporary mount points for manually mounted filesystems. |
+| `/tmp` | Temporary files used by applications and processes. |
 
-Affiche les fichiers et dossiers d'un répertoire (le répertoire courant par défaut) :
-- `ls` : Liste les éléments visibles.
-- `ls -a` : Affiche tous les fichiers, y compris les fichiers cachés commençant par un point `.` (ex. : `.bashrc`).
-- `ls -l` : Affiche les détails (permissions, propriétaire, groupe, taille en octets, date, nom).
-- `ls -la` (ou `ls -al`) : Combine format détaillé et fichiers cachés.
-- `ls -lh` : Affiche les tailles de fichiers de façon lisible (`K`, `M`, `G`).
-- `ls ~/Documents` ou `ls /etc` : Liste le contenu d'un chemin cible sans se déplacer.
+## 2. Absolute Paths, Relative Paths, `/` and `~`
 
+Linux uses paths to locate files and directories.
+
+### Absolute Path
+
+An absolute path starts with `/` and specifies the complete location of a file or directory from the root directory.
+
+Example:
+
+```bash
+/home/user/bioinfo/sequences.fasta
+```
+
+It works regardless of the current working directory.
+
+### Relative Path
+
+A relative path is defined based on the current working directory. It does not start with `/`.
+
+Example:
+
+```bash
+cd bioinfo
+```
+
+This command moves into the `bioinfo` directory located inside the current directory.
+
+### Important Path Symbols
+
+| Symbol | Meaning |
+|---|---|
+| `/` | Root directory; also separates directory names in a path. |
+| `.` | Current directory. |
+| `..` | Parent directory (one level up). |
+| `../..` | Moves two levels up. |
+| `~` | Shortcut for the current user's home directory (`$HOME`). |
+
+Example:
+
+```bash
+cd ~
+```
+
+Moves directly to the user's home directory.
+
+### What Is an Inode?
+
+An inode is a data structure associated with each file or directory in Unix/Linux.
+
+It stores metadata about the file, such as:
+
+- File permissions.
+- Owner and group.
+- File size.
+- Timestamps.
+- Pointers to the data blocks.
+
+**Note:** The filename itself is stored in the directory entry, not directly in the inode.
+
+## 3. The `cd` Command (Change Directory)
+
+The `cd` command is used to change the current working directory in the terminal.
+
+### Basic Usage
+
+| Command | Description |
+|---|---|
+| `cd` | Returns to the user's home directory. |
+| `cd ~` | Moves to the home directory. |
+| `cd /absolute/path` | Moves to a directory using an absolute path. |
+| `cd subdirectory` | Moves into a subdirectory of the current directory. |
+| `cd ..` | Moves one directory level up. |
+| `cd ../..` | Moves two directory levels up. |
+| `cd -` | Returns to the previous working directory. |
+
+### Examples
+
+```bash
+cd /home/user/Documents
+```
+
+Moves to the Documents directory.
+
+```bash
+cd ..
+```
+
+Moves to the parent directory.
+
+```bash
+cd -
+```
+
+Switches back to the previous directory.
+
+## 4. The `ls` Command (List)
+
+The `ls` command displays files and directories in a specified location. By default, it lists the contents of the current working directory.
+
+### Basic Usage
+
+| Command | Description |
+|---|---|
+| `ls` | Lists visible files and directories. |
+| `ls -a` | Displays all files, including hidden files starting with `.`. |
+| `ls -l` | Displays files in long format with detailed information. |
+| `ls -la` | Combines detailed listing with hidden files. |
+| `ls -al` | Equivalent to `ls -la`. |
+| `ls -lh` | Displays file sizes in a human-readable format (K, M, G). |
+| `ls ~/Documents` | Lists the contents of the Documents directory. |
+| `ls /etc` | Lists the contents of the `/etc` directory. |
+
+### Understanding `ls -l` Output
+
+Example:
+
+```bash
+-rw-r--r-- 1 user user 2048 Nov 27 10:30 sequences.fasta
+```
+
+| Field | Meaning |
+|---|---|
+| `-rw-r--r--` | File type and permissions. |
+| `1` | Number of hard links. |
+| `user` | File owner. |
+| `user` | Group owner. |
+| `2048` | File size in bytes. |
+| `Nov 27 10:30` | Last modification date and time. |
+| `sequences.fasta` | Filename. |
+
+### Understanding Hidden Files
+
+In Linux, files whose names begin with a dot (`.`) are hidden by default.
+
+Examples:
+
+```bash
+.bashrc
+.profile
+.gitconfig
+```
+
+To display hidden files:
+
+```bash
+ls -a
+```
+
+## 5. Practical Examples
+
+Here is a simple navigation exercise combining the commands learned above.
+
+```bash
+# Go to the home directory
+cd ~
+
+# List all files, including hidden ones
+ls -a
+
+# Navigate to Documents
+cd Documents
+
+# Display detailed information
+ls -lh
+
+# Move one directory up
+cd ..
+
+# Return to the previous directory
+cd -
+```
+
+## Key Takeaways
+
+- Linux uses a single hierarchical filesystem starting at `/`.
+- Absolute paths start with `/`, while relative paths depend on the current directory.
+- `~` represents the user's home directory.
+- `.` represents the current directory, and `..` represents the parent directory.
+- `cd` is used to navigate between directories.
+- `ls` is used to list files and directories.
+- `ls -a` displays hidden files, while `ls -l` displays detailed information.
