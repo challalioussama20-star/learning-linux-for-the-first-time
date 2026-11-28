@@ -22,5 +22,5 @@ Here are the exact steps I followed to set up my Ubuntu virtual machine:
 8. Reboot into your new system: Once the installation completes, click Restart Now (if prompted to remove the installation medium, simply press Enter—VirtualBox usually ejects the ISO file automatically).
 
 ### Video Reference
-For a full visual walkthrough of these steps, check out the tutorial I followed:
+For a full visual walkthrough of these steps, check out the tutorial I followed :
 - [Comment Installer Linux sur une Machine Virtuelle (Ubuntu sur VirtualBox)](https://youtu.be/trLrsuPVAV8?si=h1j7Taidq7-zu8Kg)
