@@ -1,6 +1,7 @@
 # Linux Directory Tree, Paths, and Basic Commands (`cd` and `ls`)
 
- to download linux : https://github.com/challalioussama20-star/learning-linux-for-the-first-time/commit/dc38fa8551aa677105f4a3bf426c234647c4fd67
+ to download linux : https://github.com/challalioussama20-star/learning-linux-for-the-first-time/blob/main/README.md
+ 
 # Arborescence Linux, norme FHS, chemins et commandes de base
 
 Learning notes on how the Linux filesystem is organized under the FHS standard, navigating with paths, inodes, command syntax, and using `cd` and `ls`.
