@@ -1,3 +1,4 @@
+# Linux Directory Tree, Paths, and Basic Commands (`cd` and `ls`)
 # `man ls` — General Commands Manual
 
 `ls` — List directory contents. Ignore files and directories starting with a `.` by default.
