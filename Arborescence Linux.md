@@ -16,7 +16,7 @@ Unlike Windows, which uses multiple drive letters (`C:`, `D:`), Linux organizes 
 
 Main directories / Répertoires principaux :
 
- ![Image description](02VycVd.png)
+ ![Image description](file_system_hierarchy)
  
 - `/` : Root of the filesystem (top of the tree) — Racine du système de fichiers (sommet de l'arborescence)
 - `/bin` : Essential commands and binaries for all users (`cd`, `cp`, `ls`) — Exécutables et programmes binaires essentiels accessibles à tous les utilisateurs
