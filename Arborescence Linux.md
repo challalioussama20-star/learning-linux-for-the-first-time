@@ -16,7 +16,7 @@ Unlike Windows, which uses multiple drive letters (`C:`, `D:`), Linux organizes 
 
 Main directories / Répertoires principaux :
 
-[https://github.com/challaloussama20-star/learning-linux-for-the-first-time.wiki.git](https://github.com/challaloussama20-star/learning-linux-for-the-first-time.wiki.git)
+![file_hierarchy.png](./file_hierarchy.png)
 
 - `/` : Root of the filesystem (top of the tree) — Racine du système de fichiers (sommet de l'arborescence)
 - `/bin` : Essential commands and binaries for all users (`cd`, `cp`, `ls`) — Exécutables et programmes binaires essentiels accessibles à tous les utilisateurs
