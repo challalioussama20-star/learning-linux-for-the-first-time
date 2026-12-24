@@ -6,7 +6,7 @@ A collection of Linux Ubuntu commands covering filesystem navigation, directory 
 
 A Linux command generally follows this structure:
 
-![structure de command Linux](./structure_de_command_linux.png)
+![Structure de commande Linux](./images/structure_de_command_linux.png)
 
 **General syntax:**
 
