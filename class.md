@@ -311,16 +311,3 @@ cp --help
 
 ---
 
-## Conclusion
-
-These commands cover the essential Linux Ubuntu operations:
-
-1. Navigation through the filesystem.
-2. Creating directories and files.
-3. Deleting directories and files.
-4. Managing permissions and ownership.
-5. Displaying file contents.
-6. Editing text files.
-7. Copying, moving and renaming files.
-8. Using terminal shortcuts.
-9. Accessing command documentation.
