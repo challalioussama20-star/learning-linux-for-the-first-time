@@ -11,28 +11,25 @@ A Linux command generally follows this structure:
 **General syntax:**
 
 ```bash
-$ command [options] [arguments]
+command [options] [arguments]
 ```
 
 **Example:**
 
 ```bash
-$ ls -a /home/angela
+ls -a /home/angela
 ```
 
 | Element | Meaning | Example |
 |---|---|---|
-| `$` | Prompt: indicates that the terminal is ready | `$` |
 | `ls` | Command: tells Linux what to do | `ls` |
 | `-a` | Option: modifies the command's behavior | `-a` |
 | `/home/angela` | Argument: specifies the target directory | `/home/angela` |
 
-- **Prompt:** Indicates that the shell is ready to receive a command.
 - **Command:** The operation to execute.
 - **Option:** Modifies how the command works. Usually starts with `-` or `--`.
 - **Argument:** Specifies the file, directory, or target.
 
-**Note:** The `$` symbol is displayed automatically in the terminal. You do not type it. The `#` symbol conventionally represents a root-user prompt.
 
 Options and arguments are not always required.
 
