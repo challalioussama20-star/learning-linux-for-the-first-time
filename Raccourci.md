@@ -1,46 +1,46 @@
-## Raccourcis :
+## Shortcuts:
 
-| Raccourci | Signification | Exemple (si tu es dans `/home/user/Projet`) |
+| Shortcut | Meaning | Example (if you are in `/home/user/Projet`) |
 | :--- | :--- | :--- |
-| `~` | Ton répertoire personnel | `~` → `/home/user` |
-| `~nom` | Le répertoire personnel d'un autre utilisateur | `~ali` → `/home/ali` |
-| `.` | Le répertoire courant | `.` → `/home/user/Projet` |
-| `..` | Le répertoire parent | `..` → `/home/user` |
-| `../..` | Deux niveaux au-dessus | `../..` → `/home` |
-| `/` (au début) | La racine | `/` → la racine du système |
-| `-` (avec `cd`) | Le répertoire précédent | `cd -` → retour au dossier d'avant |
-| `~+` | Le répertoire courant (équivaut à `.`) | `~+` → `/home/user/Projet` |
-| `~-` | Le répertoire précédent (équivaut à `-`) | `~-` → le dernier dossier visité |
+| `~` | Your home directory | `~` → `/home/user` |
+| `~name` | Another user's home directory | `~ali` → `/home/ali` |
+| `.` | The current directory | `.` → `/home/user/Projet` |
+| `..` | The parent directory | `..` → `/home/user` |
+| `../..` | Two levels up | `../..` → `/home` |
+| `/` (at the start) | The root | `/` → the system root |
+| `-` (with `cd`) | The previous directory | `cd -` → back to the previous folder |
+| `~+` | The current directory (equivalent to `.`) | `~+` → `/home/user/Projet` |
+| `~-` | The previous directory (equivalent to `-`) | `~-` → the last visited folder |
 
-Certaines variables du shell jouent le même rôle :
+## Shortcuts for specifying multiple files
 
-| Variable | Contenu | Équivaut à |
+These characters, called **wildcards**, are used to specify multiple files at once. They are widely used in bioinformatics:
+
+| Wildcard | Meaning | Example |
 | :--- | :--- | :--- |
-| `$HOME` | Ton répertoire personnel | `~` |
-| `$PWD` | Le répertoire courant | `.` |
-| `$OLDPWD` | Le répertoire précédent | `-` |
+| `*` | Any sequence of characters | `ls *.fasta` → all FASTA files |
+| `?` | Any single character | `ls echantillon?.fq` → `echantillon1.fq`, `echantillon2.fq`… |
+| `[ ]` | One character from a list | `ls rep[13]` → `rep1` and `rep3` |
+| `{ }` | Multiple possibilities | `ls {rep1,rep3}` → `rep1` and `rep3` |
 
-Tu peux les afficher avec `echo`, par exemple `echo $HOME` ou `echo ~`.
+## Useful keyboard shortcuts in the terminal
 
-## Raccourcis pour désigner plusieurs fichiers
+- **ctrl a**: move the cursor to the beginning of the line
+- **ctrl e**: move the cursor to the end of the line
+- **ctrl u**: delete the line before the cursor
+- **ctrl c**: interrupt or cancel the current command
+- **ctrl d**: close standard input / exit the shell
+- **ctrl l**: clear the terminal display
+- **Tab**: autocomplete commands, files, and folders
+- **Up / Down Arrow**: browse command history
 
-Ces caractères, appelés **jokers** (*wildcards*), servent à désigner plusieurs fichiers d'un coup. Ils sont très utilisés en bio-informatique :
+Some shell variables serve the same purpose:
 
-| Joker | Signification | Exemple |
+| Variable | Content | Equivalent to |
 | :--- | :--- | :--- |
-| `*` | N'importe quelle suite de caractères | `ls *.fasta` → tous les fichiers FASTA |
-| `?` | Un seul caractère, n'importe lequel | `ls echantillon?.fq` → `echantillon1.fq`, `echantillon2.fq`… |
-| `[ ]` | Un caractère parmi une liste | `ls rep[13]` → `rep1` et `rep3` |
-| `{ }` | Plusieurs possibilités | `ls {rep1,rep3}` → `rep1` et `rep3` |
+| `$HOME` | Your home directory | `~` |
+| `$PWD` | The current directory | `.` |
+| `$OLDPWD` | The previous directory | `-` |
 
-## Raccourcis clavier utiles dans le terminal
+You can display them with `echo`, for example `echo $HOME` or `echo ~`.
 
-| Touche | Effet |
-| :--- | :--- |
-| `Tab` | Complète automatiquement un nom de fichier ou de commande |
-| `↑` / `↓` | Rappelle les commandes précédentes |
-| `Ctrl + C` | Interrompt la commande en cours |
-| `Ctrl + L` | Efface l'écran (comme `clear`) |
-| `Ctrl + R` | Recherche dans l'historique des commandes |
-
-La touche `Tab` est la plus utile au quotidien : elle évite les fautes de frappe dans les chemins longs.
